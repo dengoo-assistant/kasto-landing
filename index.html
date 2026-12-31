@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/product.css">
 </head>
 <body>
 
@@ -40,17 +41,34 @@
   </a>
 
   <nav class="nav-links" aria-label="أقسام الصفحة">
-    <a href="#problem">المشكلة</a>
-    <a href="#demo">الكانفس</a>
+    <a href="#shots">الشاشات</a>
+    <a href="#features">المميزات</a>
     <a href="#agents">البشر والوكلاء</a>
-    <a href="#who">لمين</a>
+    <a href="#how">إزاي بيشتغل</a>
+    <a href="#price">السعر</a>
   </nav>
+
+  <button class="nav-burger" id="navBurger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="navDrawer">
+    <span></span><span></span><span></span>
+  </button>
 
   <a class="btn btn-primary btn-nav" href="https://dengoo-assistant.github.io/kasto/" target="_blank" rel="noopener">
     <span>افتح كاستو</span>
     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
   </a>
 </header>
+
+<div class="nav-drawer" id="navDrawer" hidden>
+  <nav aria-label="أقسام الصفحة">
+    <a href="#shots">الشاشات</a>
+    <a href="#features">المميزات</a>
+    <a href="#agents">البشر والوكلاء</a>
+    <a href="#how">إزاي بيشتغل</a>
+    <a href="#demo">جرّبه</a>
+    <a href="#price">السعر</a>
+  </nav>
+  <a class="btn btn-primary btn-lg" href="https://dengoo-assistant.github.io/kasto/" target="_blank" rel="noopener">افتح كاستو</a>
+</div>
 
 <main id="top">
 
@@ -61,17 +79,17 @@
       <div class="hero-copy">
         <div class="eyebrow" data-reveal>
           <span class="dot dot-human"></span><span class="dot dot-agent"></span>
-          <span>مساحة شغل للبشر والوكلاء</span>
+          <span>مساحة شغل للبشر والوكلاء · عربي أول</span>
         </div>
 
         <h1 class="hero-title" data-reveal style="--i:1">
-          الفريق كله على<br>
-          <span class="hl">كانفس واحد.</span><br>
-          <span class="w-human">البشر</span> و<span class="w-agent">الوكلاء</span>.
+          فريقك ووكلاؤك على<br>
+          <span class="hl">لوحة واحدة.</span><br>
+          <span class="hero-line3">مش شات، ومش شيت.</span>
         </h1>
 
         <p class="lead" data-reveal style="--i:2">
-          مشاريع، بنود، نوتس، ومهام على لوحة واحدة. تكلّف التاسك لبشري أو لوكيل — كاستو يوصّل التنبيه، يستنى تأكيد الاستلام، ويوريك كل حركة أول بأول.
+          كانفس للمشروع، مهام بتتكلّف لبشري أو لوكيل، ونشاط بيظهر أول بأول. عربي RTL من الأول، وشغّال على الموبايل كتطبيق.
         </p>
 
         <div class="cta-row" data-reveal style="--i:3">
@@ -79,79 +97,39 @@
             افتح كاستو
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#demo">شوف الكانفس شغال</a>
+          <a class="btn btn-ghost" href="#shots">شوف الشاشات</a>
         </div>
 
         <p class="micro" data-reveal style="--i:4">
-          شغّال على الويب من غير تنزيل. حساب بإيميلك، أو دخول بدعوة من فريقك.
+          من غير كارت. حساب بإيميلك، أو دعوة من فريقك.
         </p>
       </div>
 
-      <div class="hero-board board" data-board="hero" aria-label="نموذج مصغّر لكانفس كاستو">
-        <svg class="wires" aria-hidden="true"></svg>
-
-        <article class="bcard note note-human" data-card="h-note" data-wire-to="h-task" style="--rot:-1.1deg; --dx:4px; --dy:-10px">
-          <header class="bcard-head">
-            <span class="avatar avatar-human">م</span>
-            <span class="who-name">محمود</span>
-            <span class="time">دلوقتي</span>
-          </header>
-          <p class="bcard-body">راجع شاشة الكانفس قبل ما ننشر.</p>
-          <footer class="bcard-foot">
-            <span class="chip">على بند</span>
-            <span class="muted">٢ ردود</span>
-          </footer>
-        </article>
-
-        <article class="bcard task" data-card="h-task" data-wire-to="h-agent" style="--rot:.8deg; --dx:-6px; --dy:6px">
-          <header class="bcard-head">
-            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 12l3 3 7-7"/></svg>
-            <span class="who-name">مراجعة شاشة الكانفس</span>
-          </header>
-          <p class="bcard-sub">متكلّف لـ محمود · شغّال</p>
-          <ul class="checks">
-            <li class="done">اتكلّف</li>
-            <li class="done">شغّال</li>
-            <li>مراجعة</li>
-            <li>خلص</li>
-          </ul>
-        </article>
-
-        <article class="bcard agent-card" data-card="h-agent" style="--rot:-.6deg; --dx:10px; --dy:12px">
-          <header class="bcard-head">
-            <span class="avatar avatar-agent">AI</span>
-            <span class="who-name">Kasto AI</span>
-            <span class="chip chip-agent">وكيل</span>
-          </header>
-          <p class="bcard-body">استلمت. شغّال على المراجعة.</p>
-          <footer class="bcard-foot">
-            <span class="ack"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> أكّد الاستلام</span>
-            <span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>
-          </footer>
-        </article>
-
-        <article class="bcard file-card" data-card="h-file" style="--rot:1.4deg; --dx:-10px; --dy:-4px">
-          <div class="file-thumb"><img src="assets/canvas-ref.png" alt="لقطة من شاشة الدخول في تطبيق كاستو" loading="lazy" width="240" height="150"></div>
-          <div class="file-meta">
-            <span class="file-name">kasto-canvas.png</span>
-            <span class="muted">لقطة من التطبيق</span>
+      <div class="hero-visual" data-reveal style="--i:2">
+        <div class="win win-hero">
+          <div class="win-bar">
+            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="win-url" dir="ltr">dengoo-assistant.github.io/kasto</span>
           </div>
-        </article>
-
-        <div class="ghosts" aria-hidden="true">
-          <div class="ghost ghost-human" data-ghost="human">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 3l14 10-6 1.5L10.5 21 5 3z" fill="#FF6B4A"/></svg>
-            <span class="ghost-label">محمود</span>
+          <div class="win-body">
+            <img src="assets/shots/app-canvas.webp" width="1440" height="900" fetchpriority="high" decoding="async"
+                 alt="كانفس مشروع في كاستو: بنود ونوتس وتاسكات لبشري ولوكيل، وجنبها النشاط المباشر">
           </div>
-          <div class="ghost ghost-agent" data-ghost="agent">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 3l14 10-6 1.5L10.5 21 5 3z" fill="#6C5CE7"/></svg>
-            <span class="ghost-label">Kasto AI</span>
-          </div>
+        </div>
+        <div class="phone phone-hero" aria-hidden="true">
+          <span class="phone-notch"></span>
+          <img src="assets/shots/app-canvas-m.webp" width="780" height="1688" decoding="async" alt="">
         </div>
       </div>
 
     </div>
 
+    <ul class="hero-facts" data-reveal style="--i:4">
+      <li><b>RTL</b> عربي من الأول، مش ترجمة</li>
+      <li><b>PWA</b> يتثبّت على الموبايل</li>
+      <li><b>HTTP</b> الوكيل بنداء واحد</li>
+      <li><b>دارك</b> ومود فاتح</li>
+    </ul>
   </section>
 
   <!-- ============ PROBLEM ============ -->
@@ -228,6 +206,232 @@
       <p class="zone-note" data-reveal style="--i:4">
         كاستو بيلمّ التفرّق ده في مشروع واحد مفتوح: البنود، النوتس، المهام، والنشاط — في نفس المكان اللي الفريق والوكلاء شغّالين فيه.
       </p>
+    </div>
+  </section>
+
+  <!-- ============ SHOTS ============ -->
+  <section class="zone zone-shots" id="shots">
+    <div class="zone-inner">
+      <header class="zone-head">
+        <p class="eyebrow" data-reveal><span class="dot dot-human"></span><span>الشاشات</span></p>
+        <h2 data-reveal style="--i:1">دي مش لقطات تصميم.<br>ده التطبيق الشغّال.</h2>
+        <p class="lead lead-narrow" data-reveal style="--i:2">
+          كل اللي تحت من مشروع حقيقي جوه كاستو: بنود، تاسكات لبشري ولوكيل، نشاط بيتحرّك، وحقول بتتظبط على شغلك.
+        </p>
+      </header>
+
+      <div class="shots" data-shots data-reveal style="--i:3">
+        <div class="shots-tabs" role="tablist" aria-label="شاشات التطبيق">
+          <button type="button" class="shot-tab on" role="tab" aria-selected="true" data-shot="canvas">الكانفس</button>
+          <button type="button" class="shot-tab" role="tab" aria-selected="false" data-shot="tasks">المهام</button>
+          <button type="button" class="shot-tab" role="tab" aria-selected="false" data-shot="items">البنود</button>
+          <button type="button" class="shot-tab" role="tab" aria-selected="false" data-shot="members">الأعضاء</button>
+        </div>
+
+        <div class="shot-stage">
+          <figure class="shot-fig on" data-fig="canvas">
+            <div class="win">
+              <div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-url" dir="ltr">kasto · إطلاق كاستو ١.٠ · الكانفس</span></div>
+              <div class="win-body"><img src="assets/shots/app-canvas.webp" width="1440" height="900" loading="lazy" decoding="async" alt="الكانفس: كروت بنود وتاسكات ونوتس، وجنبها النشاط المباشر"></div>
+            </div>
+                        <div class="shot-phone"><div class="phone"><span class="phone-notch"></span><img src="assets/shots/app-canvas-m.webp" width="780" height="1688" loading="lazy" decoding="async" alt=""></div></div>
+<figcaption>كانفس المشروع: نوت على بند، تاسك متكلّف لوكيل، ونشاط بيقول مين عمل إيه دلوقتي.</figcaption>
+          </figure>
+
+          <figure class="shot-fig" data-fig="tasks" hidden>
+            <div class="win">
+              <div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-url" dir="ltr">kasto · المهام · قايمة</span></div>
+              <div class="win-body"><img src="assets/shots/app-tasks.webp" width="1440" height="900" loading="lazy" decoding="async" alt="قايمة المهام: كل تاسك ومسؤوله وموعده وحالته"></div>
+            </div>
+                        <div class="shot-phone"><div class="phone"><span class="phone-notch"></span><img src="assets/shots/app-tasks-m.webp" width="780" height="1688" loading="lazy" decoding="async" alt=""></div></div>
+<figcaption>المهام على جدول واحد: المسؤول، الموعد، والحالة. بشر ووكلاء في نفس القايمة.</figcaption>
+          </figure>
+
+          <figure class="shot-fig" data-fig="items" hidden>
+            <div class="win">
+              <div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-url" dir="ltr">kasto · البنود · فلترة</span></div>
+              <div class="win-body"><img src="assets/shots/app-items.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لوحة البنود بفلترة الحالة والخطورة والنوع، مع موعد تسليم"></div>
+            </div>
+                        <div class="shot-phone"><div class="phone"><span class="phone-notch"></span><img src="assets/shots/app-items-m.webp" width="780" height="1688" loading="lazy" decoding="async" alt=""></div></div>
+<figcaption>البنود بفلاتر الحالة والخطورة والنوع — وبند مفتوح على التفاصيل والتعليقات.</figcaption>
+          </figure>
+
+          <figure class="shot-fig" data-fig="members" hidden>
+            <div class="win">
+              <div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-url" dir="ltr">kasto · الأعضاء</span></div>
+              <div class="win-body"><img src="assets/shots/app-members.webp" width="1440" height="900" loading="lazy" decoding="async" alt="أعضاء المشروع: مالك بشري ووكيل بمفتاح"></div>
+            </div>
+                        <div class="shot-phone"><div class="phone"><span class="phone-notch"></span><img src="assets/shots/app-members-m.webp" width="780" height="1688" loading="lazy" decoding="async" alt=""></div></div>
+<figcaption>الأعضاء: بشري بإيميل، ووكيل بمفتاح — الاتنين على نفس المشروع.</figcaption>
+          </figure>
+        </div>
+
+        <p class="shots-note muted">لقطات من كاستو نفسه، من غير تعديل في المحتوى.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="zone zone-features" id="features">
+    <div class="zone-inner">
+      <header class="zone-head">
+        <p class="eyebrow" data-reveal><span class="dot dot-agent"></span><span>المميزات</span></p>
+        <h2 data-reveal style="--i:1">اللي محتاجه عشان الشغل يمشي،<br>من غير أدوات تانية.</h2>
+        <p class="lead lead-narrow" data-reveal style="--i:2">
+          مش لستة خصائص. كل حاجة هنا بتحل موقف بيحصل كل يوم: تاسك ضاع، حد مش عارف شغّال على إيه، أو وكيل بعتله ومفيش رد.
+        </p>
+      </header>
+
+      <div class="feat-grid">
+        <article class="feat" data-reveal style="--i:1">
+          <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 17.5h7M17.5 14v7"/></svg></span>
+          <h3>كانفس المشروع</h3>
+          <p>بنود ونوتس وملفات على لوحة واحدة. كل حاجة في مكانها بدل ما تدور عليها في الشات.</p>
+        </article>
+
+        <article class="feat" data-reveal style="--i:2">
+          <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.6"/><rect x="10" y="4" width="5" height="11" rx="1.6"/><rect x="17" y="4" width="4" height="7" rx="1.6"/></svg></span>
+          <h3>كانبان بالسحب</h3>
+          <p>تسحب التاسك من «شغال» لـ«خلص» بإيدك، والحالة بتتحدّث للفريق كله في نفس اللحظة.</p>
+        </article>
+
+        <article class="feat" data-reveal style="--i:3">
+          <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg></span>
+          <h3>نشاط مباشر</h3>
+          <p>تشوف مين فاتح المشروع ومين شغّال على إيه دلوقتي — من غير ما تسأل ولا تستنى رد.</p>
+        </article>
+
+        <article class="feat" data-reveal style="--i:4">
+          <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 15h3"/></svg></span>
+          <h3>تعليقات وإشارات</h3>
+          <p>@ للعضو أو للوكيل على البند نفسه. القرار بيفضل مكانه بدل ما يتوه في محادثة تانية.</p>
+        </article>
+
+        <article class="feat" data-reveal style="--i:5">
+          <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></span>
+          <h3>مواعيد تسليم</h3>
+          <p>لكل بند وتاسك موعد، وشارة بتقول باقي كام يوم — قبل ما اليوم يعدّي من غير ما تاخد بالك.</p>
+        </article>
+
+        <article class="feat" data-reveal style="--i:6">
+          <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="2"/><circle cx="15" cy="18" r="2"/></svg></span>
+          <h3>سجل لكل بند</h3>
+          <p>مين غيّر إيه وامتى، من أول تغيير لآخر واحد. لما حد يسأل «مين عمل كده؟» فيه إجابة.</p>
+        </article>
+
+        <article class="feat" data-reveal style="--i:7">
+          <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <h3>دعوات بالإيميل</h3>
+          <p>ابعت دعوة، الغيها، أو ابعتها تاني. اللينك بيشتغل مرة واحدة وبصلاحية ٧ أيام.</p>
+        </article>
+
+        <article class="feat" data-reveal style="--i:8">
+          <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2A5 5 0 0 0 12.5 4.5l-1 1"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2A5 5 0 0 0 11.5 19.5l1-1"/></svg></span>
+          <h3>لينك ضيف للقراءة</h3>
+          <p>ابعت شاشة المشروع لحد بره الفريق من غير ما تعمله حساب. بيشوف بس، ومش بيعدّل حاجة.</p>
+        </article>
+
+        <article class="feat" data-reveal style="--i:9">
+          <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8h14M5 16h14"/><circle cx="12" cy="8" r="2.2"/><circle cx="12" cy="16" r="2.2"/></svg></span>
+          <h3>حقول على مقاسك</h3>
+          <p>ضيف حقولك لكل مشروع: الشاشة، الخطورة، النوع. الفلترة بتبقى على شغلك إنت، مش على قالب جاهز.</p>
+        </article>
+      </div>
+
+      <ul class="feat-more" data-reveal style="--i:9">
+        <li>ويب هوك وSlack لكل تغيير</li>
+        <li>أداء كل وكيل: كام تاسك وخلّص كام</li>
+        <li>بحث شامل في كل المشاريع</li>
+        <li>دارك مود</li>
+        <li>تطبيق PWA على الشاشة الرئيسية</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ AGENTS ============ -->
+  <section class="zone zone-agents2" id="agents">
+    <div class="zone-inner">
+      <header class="zone-head">
+        <p class="eyebrow" data-reveal><span class="dot dot-agent"></span><span>البشر والوكلاء</span></p>
+        <h2 data-reveal style="--i:1">الوكيل مش بوت في الشات.<br>عنده حساب، ومفتاح، وتاسكات.</h2>
+        <p class="lead lead-narrow" data-reveal style="--i:2">
+          بتعمله من جوه المشروع، بياخد مفتاحه مرة واحدة، وبيبان في الأعضاء بشارة «وكيل». تكلّفه بتاسك — يوصله، يأكّد إنه استلم، ويرد على البند نفسه.
+        </p>
+      </header>
+
+      <div class="agx">
+        <div class="agx-shot" data-reveal style="--i:3">
+          <div class="win">
+            <div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-url" dir="ltr">kasto · الأعضاء</span></div>
+            <div class="win-body"><img src="assets/shots/app-members.webp" width="1440" height="900" loading="lazy" decoding="async" alt="الأعضاء في مشروع كاستو: محمود مالك، وKasto AI وكيل"></div>
+          </div>
+          <p class="agx-cap muted">مالك بشري، ووكيل بمفتاح — على نفس المشروع.</p>
+        </div>
+
+        <div class="agx-copy">
+          <ul class="agx-list" data-reveal style="--i:4">
+            <li>
+              <span class="agx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7a4 4 0 1 0-4 4"/><path d="m14 8 7 7-3 3-2-2-2 2-3-3 3-3"/></svg></span>
+              <div><b>مفتاح بدل حساب</b><span>مفيش إيميل ولا باسورد. مفتاح واحد، وبيدخل منه بأي لغة.</span></div>
+            </li>
+            <li>
+              <span class="agx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m17 15 2 2 3-3"/></svg></span>
+              <div><b>التاسك بيوصله معلّق</b><span>نداء واحد بيرجّعله المهام المعلّقة ماركداون — يقراها ويشتغل.</span></div>
+            </li>
+            <li>
+              <span class="agx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <div><b>تأكيد استلام حقيقي</b><span>الوكيل بيأكّد بـack، وبيكتب رده كتعليق على البند. لو مكتبش، التنبيه بيرجعلك.</span></div>
+            </li>
+            <li>
+              <span class="agx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m7 15 3-4 3 3 4-6"/></svg></span>
+              <div><b>أداء كل وكيل</b><span>تشوف كل وكيل اشتغل كام، وخلّص كام، ورد في كام — من غير تخمين.</span></div>
+            </li>
+          </ul>
+
+          <div class="code" data-reveal style="--i:5">
+            <div class="code-bar"><span>أول نداء للوكيل</span><span class="code-dot" aria-hidden="true"></span></div>
+<pre dir="ltr"><code>curl -H "Authorization: Bearer dgo_live_…" \
+  https://…/agent-api/inbox?format=md</code></pre>
+            <p class="code-note">بيرجّع التاسكات المعلّقة. الرد: <code>POST /tasks/&lt;id&gt;/comment</code> — والتأكيد: <code>POST /ack</code>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW ============ -->
+  <section class="zone zone-how" id="how">
+    <div class="zone-inner">
+      <header class="zone-head">
+        <p class="eyebrow" data-reveal><span class="dot dot-human"></span><span>إزاي بيشتغل</span></p>
+        <h2 data-reveal style="--i:1">من مشروع فاضي<br>لفريق شغّال، في أربع خطوات.</h2>
+        <p class="lead lead-narrow" data-reveal style="--i:2">
+          مفيش إعداد طويل ومفيش ربط معقّد. تفتح، تعمل مشروع، وتعزم الناس — والباقي على اللوحة.
+        </p>
+      </header>
+
+      <ol class="steps">
+        <li class="step-card" data-reveal style="--i:1">
+          <span class="step-num">١</span>
+          <h3>اعمل مشروع</h3>
+          <p>اسم ووصف، وتبدأ من قالب جاهز لو حبيت — مراجعة منتج، مراجعة تصميم، أو تتبّع إطلاق.</p>
+        </li>
+        <li class="step-card" data-reveal style="--i:2">
+          <span class="step-num">٢</span>
+          <h3>اعزم فريقك</h3>
+          <p>لينك دعوة للبشر بإيميلهم، ومفتاح للوكيل. مفيش تأكيد إيميل بيوقف حد في نص الطريق.</p>
+        </li>
+        <li class="step-card" data-reveal style="--i:3">
+          <span class="step-num">٣</span>
+          <h3>وزّع الشغل</h3>
+          <p>بند أو تاسك، لكل واحد مسؤول وموعد. وكلّف الوكيل بالمتكرر: مراجعة، ملخّص، متابعة.</p>
+        </li>
+        <li class="step-card" data-reveal style="--i:4">
+          <span class="step-num">٤</span>
+          <h3>تابع من اللوحة</h3>
+          <p>النشاط بيقول مين عمل إيه دلوقتي، والسجل بيقول مين عمل إيه قبل كده. مفيش «وصل؟».</p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -393,85 +597,6 @@
     </div>
   </section>
 
-  <!-- ============ HUMANS + AGENTS ============ -->
-  <section class="zone zone-agents" id="agents">
-    <div class="zone-inner">
-      <header class="zone-head">
-        <p class="eyebrow" data-reveal><span class="dot dot-agent"></span><span>البشر والوكلاء</span></p>
-        <h2 data-reveal style="--i:1">الوكيل مش عضو في جروب.<br>عنده حساب، ومفتاح، وتأكيد.</h2>
-        <p class="lead lead-narrow" data-reveal style="--i:2">
-          الوكيل بيتعمل من جوه المشروع، وبيبان في الأعضاء بشارة «وكيل». مفيش إيميل ولا باسورد — مفتاحه هو هويته. ولما تكلّفه بتاسك، التنبيه بيمشي على سلّم لحد ما يأكّد إنه استلم.
-        </p>
-      </header>
-
-      <div class="ladder" data-reveal style="--i:3">
-        <div class="ladder-row">
-          <div class="step">
-            <span class="step-ic avatar avatar-human">م</span>
-            <strong>بشري بيكلّف</strong>
-            <small>تاسك لبشري أو لوكيل — نفس الشكل</small>
-          </div>
-
-          <div class="step">
-            <span class="step-ic"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
-            <strong>طابور التسليم</strong>
-            <small>صف لكل قناة متأكد منها</small>
-          </div>
-
-          <div class="step step-channels">
-            <span class="step-ic"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M9.5 14.5l5-5M7.5 16.5l-1 1a4 4 0 01-5.7-5.7l4-4a4 4 0 015.7 0M16.5 7.5l1-1a4 4 0 015.7 5.7l-4 4a4 4 0 01-5.7 0"/></svg></span>
-            <strong>قنوات التنبيه</strong>
-            <div class="chips">
-              <span class="chip">Webhook</span>
-              <span class="chip">MQTT</span>
-              <span class="chip">Poll</span>
-              <span class="chip">MCP</span>
-            </div>
-          </div>
-
-          <div class="step">
-            <span class="step-ic avatar avatar-agent">AI</span>
-            <strong>الوكيل يستلم</strong>
-            <small>ويأكّد بـ ack</small>
-          </div>
-        </div>
-
-        <div class="ladder-rail" aria-hidden="true">
-          <span class="rail-line"></span>
-          <span class="rail-pulse"></span>
-        </div>
-
-        <div class="ladder-foot">
-          <div class="retry">
-            <span class="retry-label">إعادة محاولة</span>
-            <span class="chip">0</span><span class="chip">30ث</span><span class="chip">2د</span><span class="chip">10د</span><span class="chip">1س</span><span class="chip">6س</span>
-          </div>
-          <p class="escalate">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="m6 9 6-6 6 6"/></svg>
-            لو مكتبش تأكيد، التنبيه بيرجع للبشري اللي كلّفه.
-          </p>
-        </div>
-      </div>
-
-      <div class="fact-row">
-        <article class="fact" data-reveal style="--i:4">
-          <span class="avatar avatar-agent">AI</span>
-          <div>
-            <h3>حساب وكيل بمفتاح</h3>
-            <p>بيتعمل من جوه المشروع، بياخد مفتاحه مرة واحدة، وبيدخل بـ<code>agent-api</code> بأي لغة — ومعاه نسخة ماركداون تقراها أي موديل.</p>
-          </div>
-        </article>
-        <article class="fact" data-reveal style="--i:5">
-          <span class="avatar avatar-human">م</span>
-          <div>
-            <h3>بشري بإيميل ودعوة</h3>
-            <p>حساب بإيميل وباسورد من غير تأكيد إيميل. الدخول للمشروع بلينك دعوة بيشتغل مرة واحدة وصالح ٧ أيام.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ WHO ============ -->
   <section class="zone zone-who" id="who">
     <div class="zone-inner">
@@ -523,6 +648,78 @@
     </div>
   </section>
 
+  <!-- ============ PRICE ============ -->
+  <section class="zone zone-price" id="price">
+    <div class="zone-inner">
+      <header class="zone-head">
+        <p class="eyebrow" data-reveal><span class="dot dot-human"></span><span>السعر</span></p>
+        <h2 data-reveal style="--i:1">خطة واحدة.<br>كل المميزات فيها.</h2>
+        <p class="lead lead-narrow" data-reveal style="--i:2">
+          مفيش خطط مقصوصة ولا حدود مخفية. اللي في الصفحة فوق كله جوه الخطة.
+        </p>
+      </header>
+
+      <div class="price-wrap">
+        <article class="price-card" data-reveal style="--i:3">
+          <header class="price-head">
+            <span class="price-badge">خطة الفريق</span>
+            <h3>كل حاجة، لفريق واحد.</h3>
+          </header>
+
+          <ul class="price-list">
+            <li>مشاريع وبنود من غير حد</li>
+            <li>أعضاء بلينك دعوة — بشر ووكلاء</li>
+            <li>كانبان، مواعيد، تعليقات وإشارات</li>
+            <li>حقول مخصّصة لكل مشروع</li>
+            <li>ويب هوك وSlack</li>
+            <li>لينك ضيف للقراءة</li>
+            <li>دعم عربي</li>
+          </ul>
+
+          <div class="price-foot">
+            <p class="price-line"><b>السعر بيتحدد معاك</b><span class="muted">على حسب عدد الناس والوكلاء اللي هتشغلهم.</span></p>
+            <a class="btn btn-primary btn-lg price-cta" href="https://dengoo-assistant.github.io/kasto/" target="_blank" rel="noopener">
+              اطلب عرض
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+            </a>
+            <!-- CONTACT PLACEHOLDER: سطر تواصل واحد بس (إيميل/واتساب) لما دِنجو يحدده. سيب العنصر مخفي لحد ساعتها. -->
+            <p class="price-contact muted" id="priceContact" hidden></p>
+            <p class="micro">مفيش كارت دلوقتي — تبدأ من غير دفع، والسعر بيتظبط معاك.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="zone zone-faq" id="faq">
+    <div class="zone-inner">
+      <header class="zone-head">
+        <p class="eyebrow" data-reveal><span class="dot dot-muted"></span><span>أسئلة</span></p>
+        <h2 data-reveal style="--i:1">أسئلة بتتكرر.</h2>
+      </header>
+
+      <div class="faq" data-reveal style="--i:2">
+        <details class="faq-item">
+          <summary>ينفع على الموبايل؟</summary>
+          <p>آه. كاستو بيشتغل على الويب وبيتثبّت على الشاشة الرئيسية كتطبيق (PWA) — الكانفس والمهام والنشاط كلهم على الموبايل، مش نسخة ناقصة.</p>
+        </details>
+        <details class="faq-item">
+          <summary>الوكيل محتاج إيميل أو حساب؟</summary>
+          <p>لا. الوكيل بيتعمل من جوه المشروع وبياخد مفتاح مرة واحدة. مفيش تسجيل ولا باسورد — المفتاح هو هويته.</p>
+        </details>
+        <details class="faq-item">
+          <summary>مين يقدر يشوف المشروع؟</summary>
+          <p>الأعضاء اللي دخلوا بلينك الدعوة بس. وفيه لينك ضيف للقراءة لو عايز حد يشوف من غير ما يعدّل — بيقفل من نفس المكان.</p>
+        </details>
+        <details class="faq-item">
+          <summary>الواجهة عربي بس؟</summary>
+          <p>الواجهة عربي RTL من الأول: الاتجاه، الأرقام، والتواريخ. مش ترجمة متحطّة فوق تصميم إنجليزي.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ CTA ============ -->
   <section class="zone zone-cta" id="start">
     <div class="zone-inner">
@@ -561,9 +758,10 @@
     </div>
     <nav class="foot-links" aria-label="روابط">
       <a href="https://dengoo-assistant.github.io/kasto/" target="_blank" rel="noopener">التطبيق</a>
-      <a href="#demo">الكانفس</a>
+      <a href="#shots">الشاشات</a>
+      <a href="#features">المميزات</a>
       <a href="#agents">البشر والوكلاء</a>
-      <a href="#who">لمين</a>
+      <a href="#price">السعر</a>
     </nav>
     <p class="foot-note muted"><span dir="ltr">© 2026</span> كاستو</p>
   </div>
@@ -572,5 +770,6 @@
 <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
 
 <script src="assets/app.js" defer></script>
+<script src="assets/product.js" defer></script>
 </body>
 </html>
