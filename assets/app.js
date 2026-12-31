@@ -589,3 +589,22 @@
     if (e.key === 'Escape') closeComposer();
   });
 })();
+
+/* ---------- intro + logo hover ---------- */
+(function () {
+  // the intro is a fixed overlay, so the page underneath is already laid out:
+  // nothing moves when it leaves
+  const intro = document.getElementById('intro');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (intro) {
+    if (reduce.matches) intro.remove();
+    else setTimeout(() => { if (intro.parentNode) intro.remove(); }, 3300);
+  }
+  // the wordmark lifts letter by letter on hover
+  document.querySelectorAll('.brand-latin').forEach(el => {
+    if (el.dataset.split) return;
+    const letters = [...el.textContent];
+    el.innerHTML = letters.map((c, i) => '<span style="--i:' + i + '">' + (c === ' ' ? '&nbsp;' : c) + '</span>').join('');
+    el.dataset.split = '1';
+  });
+})();

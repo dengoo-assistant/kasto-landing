@@ -441,3 +441,69 @@
 @media (min-width:1081px){
   .hero-title{font-size:clamp(2.15rem,4.15vw,3.55rem)}
 }
+
+/* ---------- intro: two strands meet on one canvas ---------- */
+.intro{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;
+  animation:introGone .02s linear 3.24s forwards}
+.intro-curtain{position:absolute;top:0;bottom:0;width:50.5%;background:#0B0D10;will-change:transform;z-index:1}
+.intro-curtain.l{left:0;animation:curtainL .82s cubic-bezier(.66,0,.34,1) 2.4s forwards}
+.intro-curtain.r{right:0;animation:curtainR .82s cubic-bezier(.66,0,.34,1) 2.4s forwards}
+@keyframes curtainL{to{transform:translateX(-101%)}}
+@keyframes curtainR{to{transform:translateX(101%)}}
+@keyframes introGone{to{visibility:hidden}}
+
+.intro-glow{position:absolute;z-index:2;left:50%;top:50%;width:min(64vw,460px);aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;filter:blur(42px);opacity:0;pointer-events:none;
+  background:radial-gradient(circle at 38% 38%,rgba(255,107,74,.55),transparent 62%),
+             radial-gradient(circle at 64% 64%,rgba(108,92,231,.6),transparent 62%);
+  animation:glowIn .9s ease-out .5s forwards,glowOut .55s ease-in 2.15s forwards}
+@keyframes glowIn{to{opacity:.85}}
+@keyframes glowOut{to{opacity:0}}
+
+.intro-stage{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:16px;
+  animation:stageLift .52s cubic-bezier(.4,0,.6,1) 2.28s forwards}
+@keyframes stageLift{to{transform:translate(-50%,-50%) translateY(-16px) scale(.95);opacity:0}}
+
+.intro-mark{width:min(36vw,216px);height:min(36vw,216px);overflow:visible;flex:none}
+.intro-loop{transform-origin:50% 50%}
+.intro-loop.a{animation:inA .95s cubic-bezier(.2,.86,.2,1) .04s both}
+.intro-loop.b{animation:inB .95s cubic-bezier(.2,.86,.2,1) .15s both}
+@keyframes inA{from{transform:translate(58px,26px) rotate(11deg);opacity:0}55%{opacity:1}to{transform:none;opacity:1}}
+@keyframes inB{from{transform:translate(-58px,-26px) rotate(-11deg);opacity:0}55%{opacity:1}to{transform:none;opacity:1}}
+.intro-loop path{stroke-dasharray:100;stroke-dashoffset:100;animation:drawIn .9s cubic-bezier(.3,.9,.2,1) forwards}
+.intro-loop.a path{animation-delay:.08s}
+.intro-loop.b path{animation-delay:.28s}
+@keyframes drawIn{to{stroke-dashoffset:0}}
+
+.intro-word{display:flex;direction:ltr;gap:.015em;
+  font-family:var(--font-la);font-size:clamp(24px,3.2vw,38px);font-weight:700;letter-spacing:-.03em;color:#fff}
+.intro-word span{display:inline-block;opacity:0;transform:translateY(17px);
+  animation:letterUp .56s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(1.12s + var(--i) * 58ms)}
+@keyframes letterUp{to{opacity:1;transform:none}}
+
+.intro-line{width:0;height:1px;flex:none;
+  background:linear-gradient(90deg,transparent,rgba(255,107,74,.75),rgba(108,92,231,.75),transparent);
+  animation:lineOut .7s cubic-bezier(.2,.9,.2,1) 1.62s forwards}
+@keyframes lineOut{to{width:min(58vw,300px)}}
+
+/* ---------- logo hover: a violet strand runs the whole loop ---------- */
+.mark .loop{transition:transform .72s cubic-bezier(.18,.9,.24,1.16)}
+.mark .loop-a,.mark .loop-b{transform-origin:50% 50%}
+.brand:hover .loop-a,.mark:hover .loop-a{transform:translate(4.6px,-4.6px)}
+.brand:hover .loop-b,.mark:hover .loop-b{transform:translate(-4.6px,4.6px) rotate(-8deg)}
+.mark{transition:filter .4s ease}
+.brand:hover .mark,.mark:hover{filter:drop-shadow(0 6px 16px rgba(108,92,231,.32))}
+.mark .spark{opacity:0;stroke-dasharray:24 76;stroke-dashoffset:0}
+.brand:hover .spark,.mark:hover .spark{opacity:.95;animation:sparkRun 1.15s linear forwards}
+@keyframes sparkRun{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+.brand-latin{display:inline-flex;direction:ltr}
+.brand-latin span{display:inline-block;transition:transform .34s cubic-bezier(.2,.9,.2,1.3);transition-delay:calc(var(--i) * 26ms)}
+.brand:hover .brand-latin span{transform:translateY(-2.6px)}
+
+@media (prefers-reduced-motion:reduce){
+  .intro{display:none!important}
+  .brand:hover .loop-a,.mark:hover .loop-a,
+  .brand:hover .loop-b,.mark:hover .loop-b{transform:none}
+  .brand:hover .spark,.mark:hover .spark{opacity:0;animation:none}
+  .brand:hover .brand-latin span{transform:none}
+}
