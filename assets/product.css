@@ -507,3 +507,25 @@
   .brand:hover .spark,.mark:hover .spark{opacity:0;animation:none}
   .brand:hover .brand-latin span{transform:none}
 }
+
+/* ---------- landing context menu ---------- */
+.ctx-root{position:fixed;inset:0;z-index:120;pointer-events:none}
+.ctx{position:absolute;pointer-events:auto;min-width:224px;padding:6px;border-radius:14px;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border:1px solid rgba(16,14,26,.09);
+  box-shadow:0 26px 60px -28px rgba(16,14,26,.5),0 2px 6px rgba(16,14,26,.05);
+  transform:scale(.97);opacity:0;transition:transform .14s cubic-bezier(.2,.9,.25,1),opacity .1s ease}
+.ctx-root.on .ctx{transform:none;opacity:1}
+.ctx-row{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;font:inherit;
+  color:#2a2440;padding:8px 9px;border-radius:9px;cursor:pointer;text-align:start;font-size:13.5px}
+.ctx-row:hover,.ctx-row.on{background:rgba(108,92,231,.09)}
+.ctx-row.accent{color:#FF6B4A;font-weight:600}
+.ctx-row.accent:hover{background:rgba(255,107,74,.10)}
+.ctx-ic{width:18px;height:18px;display:grid;place-items:center;color:#9a94ad;flex:none}
+.ctx-row.accent .ctx-ic{color:#FF6B4A}
+.ctx-lb{flex:1;white-space:nowrap}
+.ctx-k{font-size:11px;color:#a49dba}
+.ctx-sep{height:1px;background:rgba(16,14,26,.07);margin:5px 8px}
+@media (max-width:640px){
+  .ctx-root.sheet{align-items:flex-end;display:flex}
+  .ctx-root.sheet .ctx{left:0!important;right:0!important;top:auto!important;bottom:0;width:100%;min-width:0;border-radius:18px 18px 0 0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+}
